@@ -1,0 +1,215 @@
+/* ============================================================
+   So Crousty — V2 IMMERSIVE · REFONTE MOBILE (additive, ≤860px)
+   ------------------------------------------------------------
+   Cette feuille est chargée APRÈS crousty-v2.css et n'agit QUE
+   sous 860px. Le rendu desktop n'est jamais modifié.
+   Objectif : parité visuelle avec le desktop (mêmes couleurs,
+   stickers, marquees, gradients, gros titres, animations reveal)
+   mais en une colonne propre, fluide, sans chevauchement ni
+   débordement. Les grilles posées en style inline sont forcées
+   avec !important (l'inline gagne sinon).
+   ============================================================ */
+
+@media (max-width: 860px){
+
+  /* ---------- GLOBAL ---------- */
+  html, body { overflow-x: clip; }
+  /* rythme de section homogène sur tout le site mobile */
+  .section--pad { padding: clamp(52px, 13vw, 76px) 20px !important; }
+
+  /* le gros mot de fond ne doit jamais pousser la largeur */
+  .bg-word { left: 0 !important; right: 0 !important; text-align: center;
+    font-size: clamp(64px, 26vw, 150px) !important; opacity: .07; }
+
+  /* ====================================================== NAV */
+  .v2nav { padding: 8px 10px 8px 16px; gap: 10px; }
+  .v2nav .logo img { height: 24px; }
+  .v2nav .burger { width: 44px; height: 44px; }
+  .v2nav .links { top: 68px; left: 10px; right: 10px; padding: 6px 0 10px; }
+  .v2nav .links a { padding: 16px 24px; font-size: 15px; text-align: center;
+    border-bottom: 1px dashed #ffffff2e; }
+  .v2nav .links a:last-child { color: var(--yellow); border-bottom: 0; }
+
+  /* ====================================================== HERO */
+  .v2hero { min-height: 90vh; min-height: 90svh;
+    padding: 30px 20px 84px; }
+  /* cadrage mobile : bande verticale centrée entre le visage (~40%)
+     et le bowl (~53%) pour ne couper ni l'un ni l'autre */
+  .v2hero .hero-photo { background-position: 46% center; background-size: cover; }
+  /* voile un peu plus présent en bas : le texte + CTA couvrent plus d'écran */
+  .v2hero .hero-shade { background:
+    linear-gradient(180deg, #12040ab3 0%, #12040a33 24%, #12040a40 50%, #12040ae6 100%); }
+  .v2hero h1 { font-size: clamp(50px, 15.5vw, 110px); }
+  .v2hero .hero-logo { width: 90vw;
+    filter: drop-shadow(4px 4px 0 var(--pink)) drop-shadow(0 12px 26px #00000080); }
+  .v2hero .l1 { text-shadow: 4px 4px 0 var(--blue); }
+  .v2hero .l2 { text-shadow: 4px 4px 0 var(--pink); }
+  .v2hero .hero-sub:first-of-type { font-size: clamp(15px, 4.6vw, 20px) !important; }
+  .v2hero .hero-sub { padding: 0 6px; }
+  .v2hero .hero-actions { width: 100%; }
+  .v2hero .hero-cta { gap: 10px !important; width: 100%; }
+  .v2hero .hero-cta .btn { padding: 13px 20px; font-size: 15px; }
+
+  /* orbes : on garde 2 accents dans les coins HAUTS, derrière le titre.
+     Les orbes du bas (qui chevauchaient les boutons) sont masqués. */
+  .v2hero .orb { z-index: 1 !important; box-shadow: 4px 5px 0 #00000066; }
+  .v2hero .orb.chick { top: 4% !important; left: 3% !important;
+    width: clamp(50px, 15vw, 72px) !important; height: clamp(50px, 15vw, 72px) !important; }
+  .v2hero .orb.pink  { top: 6% !important; right: 3% !important;
+    width: clamp(46px, 13vw, 64px) !important; height: clamp(46px, 13vw, 64px) !important; }
+  .v2hero .orb.yellow, .v2hero .orb.blue { display: none !important; }
+  .v2hero .arrow { display: none !important; }
+
+  /* stickers hero : repositionnés en haut, taille réduite, jamais sur les CTA */
+  /* stickers placés DANS LA BANDE BASSE (sous les CTA, au-dessus du cue) :
+     jamais sur le titre ni sur les boutons */
+  .v2hero .sticker { font-size: 12px; padding: 5px 10px; box-shadow: 3px 3px 0 #000; }
+  .v2hero .sticker.wiggle { top: auto !important; bottom: 13% !important; left: 4% !important; }
+  .v2hero .sticker.float  { top: auto !important; bottom: 14.5% !important; right: 4% !important; }
+
+  /* ====================================================== MARQUEES */
+  .xmarquee { padding: 10px 0; }
+  .xmarquee b { font-size: clamp(15px, 4.4vw, 20px); margin-right: 26px; }
+
+  /* ====================================================== RAILS → FLUX 1 COLONNE
+     (les rails sont déjà dé-épinglés sous 860px dans crousty-v2.css ;
+      ici on compose proprement chaque scène en pile verticale) */
+  [data-rail] { height: auto !important; }
+  .rail__stage { padding: clamp(48px, 12vw, 68px) 0 !important; }
+  .rail__inner { grid-template-columns: 1fr !important;
+    gap: 30px !important; padding: 0 20px !important; row-gap: 30px; }
+  .rail-prog { display: none; }
+
+  /* décor flottant lié au scroll choreographié : masqué en flux
+     (il se positionnait par rapport au rail entier → chevauchements) */
+  [data-rail] .orb,
+  [data-rail] .ingredient { display: none !important; }
+
+  /* beats empilés, centrés, lisibles */
+  .beat { position: relative !important; inset: auto !important;
+    opacity: 1 !important; transform: none !important;
+    margin: 0 auto 8px !important; padding: 0 20px; }
+  .pop-at, .fade-at { opacity: 1 !important; transform: none !important; }
+  .story-h { font-size: clamp(48px, 15vw, 92px) !important; }
+  .story-h .hl { box-shadow: 4px 4px 0 #000 !important; }
+  .dh { line-height: .86; }
+  .eyebrow { margin-bottom: 14px; }
+
+  /* ---------- STORY : 2 beats empilés ---------- */
+  #story .rail__stage { display: block !important; }
+  #story .beat + .beat { margin-top: 40px !important;
+    padding-top: 36px; border-top: 1px dashed #ffffff24; }
+  #story .beat p { padding: 0 4px; }
+
+  /* ---------- DROP : titre puis cartes produits empilées ---------- */
+  #drop .sticker { position: relative !important; display: inline-block;
+    top: auto !important; left: auto !important; margin: 0 0 4px; font-size: 12px; }
+  #drop .arrow { display: none !important; }
+  #drop .rail__inner > div:first-child { text-align: center; }
+  #drop .dropdots { justify-content: center; }
+  #drop .dh { font-size: clamp(42px, 12vw, 64px) !important; }
+  #xsteps { min-height: 0 !important; gap: 28px; }
+  #xsteps .beat { margin: 0 !important; padding: 0 !important; }
+  .prod-card { width: min(360px, 86vw) !important; margin: 0 auto !important;
+    box-shadow: 6px 8px 0 #000 !important; transform: rotate(0deg) !important; }
+  .prod-card .sticker { font-size: 11px !important; }
+
+  /* ---------- CRUNCH : titre + jauge + visuel ---------- */
+  #crunch .dh { font-size: clamp(40px, 11vw, 72px) !important; }
+  #crunch .rail__inner > div:last-child { order: 2; }
+  #crunch .crunch-track { box-shadow: 4px 4px 0 #000; }
+  #crunch .ph { width: min(360px, 84vw) !important; transform: rotate(-2deg) !important; }
+  #crunch .crunch-fill { width: 86% !important; } /* jauge "pleine" figée en flux */
+
+  /* ---------- PORTIONS ---------- */
+  [data-screen-label="portions"] .story-h { font-size: clamp(46px, 13vw, 90px) !important; }
+  [data-screen-label="portions"] .sticker { font-size: 13px; }
+
+  /* ====================================================== STATS (HYPE) */
+  #xstats { grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important; margin-top: 34px !important; }
+  .stat-x { transform: rotate(0deg) !important; padding: 6px; }
+  .stat-x .n { font-size: clamp(50px, 17vw, 80px) !important; }
+  #hype .dh { font-size: clamp(34px, 9vw, 60px) !important; }
+
+  /* ====================================================== SAUCES */
+  #sauce .dh { font-size: clamp(36px, 10vw, 64px) !important; }
+  #xsauces { gap: 14px !important; margin-top: 34px !important; }
+  #xsauces > div .blob { width: clamp(76px, 22vw, 100px) !important;
+    height: clamp(76px, 22vw, 100px) !important; }
+
+  /* ====================================================== OFFRE ÉTUDIANT */
+  #offre .wrap { grid-template-columns: 1fr !important; gap: 30px !important;
+    text-align: center; }
+  #offre [data-reveal="left"] { text-align: center; }
+  #offre .dh { font-size: clamp(46px, 13vw, 80px) !important; }
+  #offre p { margin-left: auto !important; margin-right: auto !important; }
+  #offre [style*="flex"][style*="gap"] { justify-content: center; }
+  #offre .sticker { top: 4% !important; right: 4% !important; font-size: 12px; }
+  #offre .burst { width: min(260px, 70vw) !important; height: min(260px, 70vw) !important; }
+
+  /* ====================================================== MENU COMPLET */
+  #menu .dh { font-size: clamp(34px, 9.5vw, 60px) !important; }
+  .xmenu { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .xmenu-cat { transform: rotate(0deg) !important; box-shadow: 5px 6px 0 #000 !important; }
+  .xrow { padding: 11px 16px; }
+  .xrow .nm { font-size: 15px; }
+
+  /* ====================================================== EXPÉRIENCE (rituels) */
+  [data-screen-label="experience"] .dh { font-size: clamp(38px, 11vw, 64px) !important; }
+  #xrituals { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important;
+    margin-top: 32px !important; }
+  #xrituals > div > div { transform: rotate(0deg) !important; min-height: 168px !important;
+    padding: 18px 14px !important; box-shadow: 4px 4px 0 #000 !important; }
+  #xrituals [style*="font-size:22px"] { font-size: 18px !important; }
+
+  /* ====================================================== AVIS */
+  [data-screen-label="avis"] .dh { font-size: clamp(40px, 12vw, 70px) !important; }
+
+  /* ====================================================== FINAL CTA */
+  [data-screen-label="final"] .dh { font-size: clamp(52px, 16vw, 110px) !important;
+    text-shadow: 4px 4px 0 var(--pink) !important; }
+  .cta-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .cta-tile { padding: 18px 16px; }
+
+  /* ====================================================== FOOTER */
+  footer .wrap { flex-direction: column !important; text-align: center;
+    gap: 12px !important; }
+  footer .wrap > div:first-child { font-size: 32px; }
+}
+
+/* très petits écrans : on resserre encore un cran */
+@media (max-width: 380px){
+  .v2hero h1 { font-size: 60px; }
+  #xstats { gap: 10px !important; }
+  .stat-x .n { font-size: 46px !important; }
+}
+
+/* ============================================================
+   HERO FULL BACKGROUND — adaptation téléphone/tablette.
+   Garde l'image en fond global, avec le bloc texte lisible par-dessus.
+   ============================================================ */
+@media (max-width: 860px){
+  .v2hero{ min-height:100svh; padding:96px 18px 76px; align-items:end; }
+  .v2hero .hero-photo{ background-position:58% center; background-size:cover; opacity:1; transform:scale(1.02); }
+  .v2hero .hero-shade{ background:
+    linear-gradient(180deg, #080711bd 0%, #0807114a 28%, #08071112 54%, #080711b8 100%),
+    linear-gradient(90deg, #080711d9 0%, #08071199 58%, #08071122 100%); }
+  .hero-layout{ width:100%; display:block; }
+  .hero-copy{ width:100%; max-width:354px; margin:0 auto 24px; text-align:left; }
+  .v2hero h1{ margin:0 0 13px; text-align:left; font-size:inherit; }
+  .v2hero .hero-logo{ width:min(74vw,286px); margin:0;
+    filter:drop-shadow(4px 4px 0 var(--pink)) drop-shadow(0 12px 26px #00000080); }
+  .hero-punch{ max-width:100%; font-size:clamp(34px,9.2vw,48px); line-height:.9; text-shadow:3px 3px 0 #000, 5px 5px 0 var(--pink); }
+  .hero-text{ max-width:318px; margin:14px 0 20px; padding:0; font-size:clamp(15px,4.2vw,18px); line-height:1.42; }
+  .hero-cta{ width:100%; justify-content:flex-start; gap:10px !important; }
+  .hero-cta .btn{ padding:13px 17px; font-size:14px; white-space:nowrap; }
+  .hero-proof{ margin-top:16px; gap:8px; font-size:10px; }
+  .hero-proof span{ min-height:32px; padding:0 10px; }
+  .hero-google{ bottom:18px; min-height:32px; padding:0 13px; font-size:11px; box-shadow:3px 3px 0 #000; }
+}
+
+@media (max-width: 380px){
+  .hero-punch{ font-size:32px; }
+  .hero-cta .btn{ width:100%; justify-content:center; }
+}

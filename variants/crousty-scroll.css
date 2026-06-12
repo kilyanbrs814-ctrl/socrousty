@@ -1,0 +1,191 @@
+/* ============================================================
+   So Crousty — scrolltelling layer (shared by the 3 variants)
+   Builds on src/tokens.css. Real responsive pages, desktop + mobile.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+/* pas de scroll-behavior:smooth global : l'animation lisse entre en conflit
+   avec la boucle rAF du moteur de scrollytelling (les ancres ne défilaient jamais).
+   Le saut instantané, lui, fonctionne toujours. */
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font-family: inherit; }
+
+/* page top scroll-progress bar */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 6px; z-index: 999;
+  background: #00000018;
+}
+.scroll-progress__bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue));
+  border-bottom: 1px solid var(--ink);
+}
+
+/* ---------- reveal system (data-reveal) ----------
+   element starts hidden, gets .is-in once on screen */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(46px);
+  transition:
+    opacity .7s cubic-bezier(.2,.7,.2,1),
+    transform .8s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--rd, 0s);
+  will-change: opacity, transform;
+}
+[data-reveal="left"]  { transform: translateX(-70px) rotate(-3deg); }
+[data-reveal="right"] { transform: translateX(70px) rotate(3deg); }
+[data-reveal="scale"] { transform: scale(.6) rotate(-4deg); transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+[data-reveal="pop"]   { transform: translateY(60px) scale(.85) rotate(var(--pr,-3deg)); transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+[data-reveal="rot"]   { transform: rotate(-14deg) translateY(30px); transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+[data-reveal="blur"]  { filter: blur(14px); }
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .float, .float-slow, .wiggle, .spin-slow, .drift-x { animation: none !important; }
+}
+
+/* ---------- sticky scene primitives ---------- */
+.scene {
+  position: relative;
+}
+.scene__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* progress-driven step visibility inside a pinned scene */
+.step { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.step.is-active { opacity: 1; transform: none; }
+.step.is-past   { opacity: 0; transform: translateY(-30px) scale(.98); }
+
+/* parallax floaters: JS sets --py from scroll */
+[data-parallax] { will-change: transform; }
+
+/* big section frame */
+.section { position: relative; }
+.section--pad { padding: clamp(56px, 9vw, 130px) clamp(18px, 5vw, 64px); }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.wrap-narrow { max-width: 940px; margin: 0 auto; }
+
+/* eyebrow sticker */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(11px, 1.4vw, 14px);
+  letter-spacing: .08em;
+  padding: 5px 13px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 18px;
+}
+
+/* display headline helper */
+.dh {
+  font-family: var(--display);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.hl { /* highlighted word chip */
+  display: inline-block;
+  padding: 0 .28em;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* card */
+.ccard {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* responsive type scale tokens */
+:root {
+  --fs-hero: clamp(48px, 11vw, 132px);
+  --fs-h2:   clamp(34px, 6.5vw, 80px);
+  --fs-h3:   clamp(22px, 3.2vw, 38px);
+  --fs-body: clamp(15px, 1.5vw, 19px);
+}
+
+/* utility: hide on small / large */
+@media (max-width: 720px){ .hide-mobile { display: none !important; } }
+@media (min-width: 721px){ .only-mobile { display: none !important; } }
+
+/* floating decorative chip */
+.floatchip {
+  position: absolute;
+  font-family: var(--display);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 7px 13px;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* sauce / ingredient blob placeholder (striped, rounded) */
+.blob {
+  position: relative;
+  border: 3px solid var(--ink);
+  background-color: var(--cream-2);
+  background-image: repeating-linear-gradient(-45deg, #00000012 0 6px, transparent 6px 14px);
+  display: grid; place-items: center;
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .04em; text-align: center;
+  color: var(--ink-60);
+  overflow: hidden;
+}
+.blob .lbl {
+  background: #ffffffcc; border: 1px dashed #00000033;
+  padding: 3px 7px; border-radius: 2px; max-width: 84%; line-height: 1.2;
+}
+.blob.pink   { background-color: #ffc4dd; }
+.blob.blue   { background-color: #b6c0ff; color: #1a1a4a; }
+.blob.yellow { background-color: #ffe680; }
+.blob.chick  { background-color: #d9912f; color: #fff; }
+
+/* sticky order bar (V3) */
+.orderbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+  transform: translateY(120%);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.orderbar.is-show { transform: translateY(0); }
+
+/* count-up number */
+.count { font-variant-numeric: tabular-nums; }
+
+/* nav bar shared */
+.topnav {
+  position: sticky; top: 0; z-index: 150;
+  border-bottom: 3px solid var(--ink);
+  transition: padding .25s ease, background .25s ease;
+}
+
+/* link reset for nav */
+.navlink { text-decoration: none; color: inherit; }
+
+/* tape positioning helper */
+.tape-c { left: 50%; margin-left: -45px; }

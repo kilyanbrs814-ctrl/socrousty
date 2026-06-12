@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:/Users/User\"; find Downloads Desktop -maxdepth 3 \\\\\\( -iname \"*.png\" -o -iname \"*.jpg\" -o -iname \"*.jpeg\" -o -iname \"*.webp\" \\\\\\) -newermt \"2026-06-09\" 2>/dev/null | grep -iv node_modules | head -40)",
+      "Read(//c/Users/User/**)",
+      "Bash(cp \"c:/Users/User/Downloads/ChatGPT Image 11 juin 2026, 22_07_26.png\" \"variants/assets/social-instagram.png\")",
+      "Bash(cp \"c:/Users/User/Downloads/ChatGPT Image 11 juin 2026, 22_12_23.png\" \"variants/assets/social-tiktok.png\")",
+      "Bash(cp \"c:/Users/User/Downloads/ChatGPT_Image_11_juin_2026__22_38_17__1_-removebg-preview.png\" \"variants/assets/social-instagram.png\")",
+      "Bash(cp \"c:/Users/User/Downloads/ChatGPT_Image_11_juin_2026__22_38_17__2_-removebg-preview.png\" \"variants/assets/social-tiktok.png\")",
+      "Bash(python -c \"from PIL import Image; im=Image.open\\('hero-crousty.png'\\); print\\(im.size\\)\")",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('hero-crousty.png'\\);console.log\\('w',s.readUInt32BE\\(16\\),'h',s.readUInt32BE\\(20\\)\\)\")",
+      "Bash(python -c 'from PIL import Image; im=Image.open\\(r'\\\\''c:/Users/User/Desktop/site/socrousty/variants/assets/hero-crousty.png'\\\\''\\); print\\(im.size\\)')",
+      "Bash(node -e 'const fs=require\\('\\\\''fs'\\\\''\\);const b=fs.readFileSync\\('\\\\''c:/Users/User/Desktop/site/socrousty/variants/assets/hero-crousty.png'\\\\''\\);console.log\\('\\\\''w'\\\\'',b.readUInt32BE\\(16\\),'\\\\''h'\\\\'',b.readUInt32BE\\(20\\)\\);')",
+      "Bash(echo \"no tool\")"
+    ]
+  }
+}
